@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Test Frontend</title>
+</head>
+<body>
+  <h1>Test Frontend</h1>
+
+  <h2>GET /api/hello</h2>
+  <button onclick="getHello()">GET Hello</button>
+  <p id="get-result"></p>
+
+  <h2>POST /api/data</h2>
+  <input type="text" id="name-input" placeholder="กรอกชื่อ" />
+  <button onclick="postData()">POST Data</button>
+  <p id="post-result"></p>
+
+  <script>
+    async function getHello() {
+      const res = await fetch('http://35.240.208.157:3000/api/hello');
+      const data = await res.json();
+      document.getElementById('get-result').textContent = JSON.stringify(data);
+    }
+
+    async function postData() {
+      const name = document.getElementById('name-input').value;
+      const res = await fetch('http://35.240.208.157:3000/api/data', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name })
+      });
+      const data = await res.json();
+      document.getElementById('post-result').textContent = JSON.stringify(data);
+    }
+  </script>
+</body>
+</html>
